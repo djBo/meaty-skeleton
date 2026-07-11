@@ -1,0 +1,8 @@
+qemu: build
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) -kernel sysroot/boot/kernel.bin -initrd 6502_functional_test.bin
+
+qemu1: build
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) -bios sysroot/boot/kernel.img
+
+qdtb: build
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) $(QEMU_DTB) -kernel sysroot/boot/kernel.bin -initrd 6502_functional_test.bin

@@ -1,0 +1,23 @@
+iso: build initrd
+	mkdir -p isodir
+	mkdir -p isodir/boot
+	mkdir -p isodir/boot/grub
+	cp sysroot/boot/kernel.bin isodir/boot/kernel.bin
+	cp sysroot/boot/initrd.img isodir/boot/initrd.img
+	cp sysroot/boot/program isodir/boot/program
+	cp sysroot/usr/bin/hello1.o isodir/boot/hello
+#	cp sysroot/usr/bin/hello isodir/boot/hello.o
+	echo "$$GRUB" > isodir/boot/grub/grub.cfg
+	grub-mkrescue -o exodus.iso isodir
+
+qemu: iso
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) -kernel sysroot/boot/kernel.bin -initrd sysroot/usr/bin/hello1.o
+
+qwin: iso
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) -cdrom exodus.iso
+
+docker:
+	docker build -t exodus docker
+
+initrd: build
+	cd "$(SYSROOT)/boot" && ../bin/make_initrd program program ../usr/bin/hello.o hello.o
