@@ -35,8 +35,8 @@ _start:
     cmp r4, r9
     blo 1b
 
-    // Call kernel_init
-    ldr r3, =kernel_init
+    // Call kinit
+    ldr r3, =kinit
     blx r3
 
     // halt

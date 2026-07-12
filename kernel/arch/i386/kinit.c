@@ -22,7 +22,7 @@
 
 extern void kernel_main(multiboot_info_t *mb_ptr, uint32_t stack_ptr);
 
-void kernel_init(multiboot_info_t *mb_ptr, uint32_t stack_ptr) {
+void kinit(multiboot_info_t *mb_ptr, uint32_t stack_ptr) {
     init_term(mb_ptr);
     uart_init();
     printf("Kernel initializing...\n");

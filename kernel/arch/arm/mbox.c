@@ -1,8 +1,6 @@
 #include <arch/arm/mbox.h>
 #include <arch/arm/mmio.h>
 
-#ifdef USE_PROP
-
 volatile unsigned int __attribute__((aligned(16))) mbox[36];
 
 #define MBOX_BASE       (MMIO_BASE+0x0000B880)
@@ -34,33 +32,3 @@ int mbox_call(unsigned char ch) {
     }
     return 0;
 }
-
-#else
-
-mail_message_t mailbox_read(int channel) {
-    mail_status_t stat;
-    mail_message_t res;
-
-    do {
-        do {
-            stat.as_int = mmio_read(MBOX_STATUS);
-        } while (stat.empty);
-        res.as_int = mmio_read(MBOX_READ);
-    } while (res.channel != channel);
-
-    return res;
-}
-
-void mailbox_send(mail_message_t msg, int channel) {
-    mail_status_t stat;
-    msg.channel = channel;
-
-    do {
-        stat.as_int = mmio_read(MBOX_STATUS);
-    } while (stat.full);
-
-    // send the message
-    mmio_write(MBOX_WRITE, msg.as_int);
-}
-
-#endif

@@ -27,7 +27,7 @@ _start:
     cbnz    w6, 1b
 
     // jump to C code, should not return
-2:  bl      kernel_init
+2:  bl      kinit
     // for failsafe, halt this core
 halt:
     wfe

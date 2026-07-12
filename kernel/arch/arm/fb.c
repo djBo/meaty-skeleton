@@ -5,9 +5,7 @@
 
 #include <string.h>
 
-#ifdef USE_PROP
 #include <arch/arm/tag.h>
-#endif
 
 #define FB_MEMORY_OFFSET 0x40000000
 #ifndef PREFERRED_WIDTH
@@ -23,27 +21,7 @@ uint8_t flipped = 0;
 fb_t fb;
 fbcon_t fbcon = { .fg_color = 0xFFFFFF };
 
-#ifndef USE_PROP
-typedef struct {
-    uint32_t width;
-    uint32_t height;
-    uint32_t vwidth;
-    uint32_t vheight;
-    uint32_t pitch;
-    uint32_t depth;
-    uint32_t x_offset;
-    uint32_t y_offset;
-    void * pointer;
-    uint32_t size;
-} fb_init_t;
-
-fb_init_t __attribute__((aligned(16))) fbinit;
-#endif
-
-
 void fb_flip(void) {
-#ifndef USE_PROP
-#else
     flipped = !flipped;
     bzero((void *) mbox, sizeof(mbox));
     mbox[0] = 8 * 4;
@@ -60,48 +38,11 @@ void fb_flip(void) {
         //printf("Everything went okay it seems?\r\n");
     }
     delay(150);
-#endif
 }
 
 void fb_init(void *ctx) {
     (void) ctx;
     delay(150);
-#ifndef USE_PROP
-    mail_message_t msg;
-    bzero(&fbinit, sizeof(fb_init_t));
-    fbinit.width = PREFERRED_WIDTH;
-    fbinit.height = PREFERRED_HEIGHT;
-    fbinit.vwidth = fbinit.width;
-    fbinit.vheight = fbinit.height * 2;
-    fbinit.depth = PREFERRED_DEPTH;
-
-    msg.data = ((uint32_t)&fbinit + FB_MEMORY_OFFSET) >> 4;
-    mailbox_send(msg, MBOX_CH_FB);
-    msg = mailbox_read(MBOX_CH_FB);
-    // __builtin_printf("[fb] %08X\r\n", msg.data);
-
-    if (msg.data != 0) {
-        __builtin_printf("[fb] Unable to initialize desired screen resolution to %dx%dx%d\r\n", PREFERRED_WIDTH, PREFERRED_HEIGHT, PREFERRED_DEPTH);
-    }
-
-    fb.fb_width = fbinit.width;          //get actual physical width
-    fb.fb_height = fbinit.height;         //get actual physical height
-    fb.fb_bpp = fbinit.depth;         //get number of bits per pixel
-    fb.fb_pitch = fbinit.pitch;         //get number of bytes per line
-    fb.fb_type = 1;         //get the actual channel order
-    delay(150);
-    fb.fb_size = fbinit.size;
-    fbcon.chr_x = 0;
-    fbcon.chr_y = 0;
-    fbcon.max_x = fb.fb_width / font_width();
-    fbcon.max_y = fb.fb_height / font_height();
-    __builtin_printf("[fb] %dx%d (%dx%d) @ %d (%d) 0x%08X / %d (%d)\r\n", (int) fb.fb_width, (int) fb.fb_height, (int) fbinit.vwidth, (int) fbinit.vheight, fb.fb_bpp, fb.fb_type, (unsigned int) fbinit.pointer - FB_MEMORY_OFFSET, (int) fb.fb_size, (int) fb.fb_pitch);
-    delay(150);
-    fb.fb_addr = (unsigned char*) (uint32_t) fbinit.pointer - FB_MEMORY_OFFSET;
-    fbcon.chr_x = 0;
-    fbcon.chr_y = 0;
-    fbcon.cursor = 0;
-#else
     bzero((void *) mbox, sizeof(mbox));
     mbox[0] = 35*4;
     mbox[1] = MBOX_REQUEST;
@@ -171,7 +112,7 @@ void fb_init(void *ctx) {
     } else {
         __builtin_printf("Unable to initialize desired screen resolution to %dx%dx%d\r\n", PREFERRED_WIDTH, PREFERRED_HEIGHT, PREFERRED_DEPTH);
     }
-#endif
+
     //usleep(1000000);
     //delay(10000000);
     //fb_clear();

@@ -13,7 +13,7 @@
 
 extern void kernel_main(void);
 
-void kernel_init(uint32_t r0, uint32_t r1, uint32_t atags) {
+void kinit(uint32_t r0, uint32_t r1, uint32_t atags) {
     (void) r0;
     (void) r1;
 

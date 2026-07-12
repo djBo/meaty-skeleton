@@ -47,7 +47,7 @@ _start:
 	# Transfer control to the main kernel.
 	push %esp
 	push %ebx
-	call kernel_init
+	call kinit
 
 	# Hang if kernel_main unexpectedly returns.
 	cli
