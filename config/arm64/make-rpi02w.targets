@@ -1,0 +1,2 @@
+qemu: build
+	qemu-system-$(HOSTARCH).exe $(QEMU_FLAGS) -kernel sysroot/boot/kernel.bin

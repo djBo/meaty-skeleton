@@ -1,8 +1,8 @@
-FROM ubuntu:20.04 AS base
+FROM ubuntu:24.04 AS base
 # Base Ubuntu updated to the latest version
 
-ARG BINUTILS_VERSION=2.34
-ARG GCC_VERSION=9.4.0
+ARG BINUTILS_VERSION=2.42
+ARG GCC_VERSION=13.2.0
 ARG TARGET
 
 RUN \
@@ -19,8 +19,8 @@ DEBIAN_FRONTEND=noninteractive apt-get update && \
 DEBIAN_FRONTEND=noninteractive apt-get -y install build-essential bison flex libgmp3-dev libmpc-dev libmpfr-dev texinfo wget && \
 rm -rf /var/lib/apt/lists/*
 
-ARG BINUTILS_VERSION=2.34
-ARG GCC_VERSION=9.4.0
+ARG BINUTILS_VERSION=2.42
+ARG GCC_VERSION=13.2.0
 
 # Download binutils and gcc
 WORKDIR /opt/src
@@ -67,12 +67,3 @@ DEBIAN_FRONTEND=noninteractive apt-get -y install make libmpc-dev nasm git grub-
 rm -rf /var/lib/apt/lists/*
 
 WORKDIR /usr/src
-
-#FROM target-clean AS target-build
-## Final image with project build script
-#
-#COPY build.sh /build.sh
-#RUN chmod 755 /build.sh
-#ENTRYPOINT ["/build.sh"]
-#
-#FROM target-clean

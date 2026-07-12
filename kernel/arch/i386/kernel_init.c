@@ -12,10 +12,10 @@
 #include <arch/i386/tty.h>
 #include <arch/i386/tss.h>
 #include <arch/i386/sb16.h>
-#include <arch/i386/serial.h>
 #include <arch/i386/sound.h>
 #include <kernel/fb.h>
 #include <kernel/fpu.h>
+#include <kernel/uart.h>
 #include <arch/i386/mm.h>
 #include <arch/i386/paging.h>
 #include <arch/i386/sysio.h>
@@ -24,7 +24,7 @@ extern void kernel_main(multiboot_info_t *mb_ptr, uint32_t stack_ptr);
 
 void kernel_init(multiboot_info_t *mb_ptr, uint32_t stack_ptr) {
     init_term(mb_ptr);
-    init_serial();
+    uart_init();
     printf("Kernel initializing...\n");
     init_gdt();
     init_idt();

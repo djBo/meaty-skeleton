@@ -13,7 +13,7 @@ BOOTDIR?=$(EXEC_PREFIX)/boot
 INCLUDEDIR?=$(PREFIX)/include
 
 #CFLAGS:=$(CFLAGS) -ffreestanding -Wall -Wextra -pedantic
-CFLAGS:=$(CFLAGS) -ffreestanding -Wall -Wextra
+CFLAGS:=$(CFLAGS) -ffreestanding -Wall -Wextra -flto
 CPPFLAGS:=$(CPPFLAGS) -D__is_exodus_kernel -Iinclude
 LDFLAGS:=$(LDFLAGS)
 ASFLAGS=-felf -iarch/$(HOSTARCH)/asm/
@@ -23,52 +23,6 @@ ARCHDIR=arch/$(HOSTARCH)
 
 include $(ARCHDIR)/make.config
 include common/make.config
-ifeq ($(ARCH),arm)
-include arch/6502/make.config
-endif
-
-CFLAGS:=$(CFLAGS) $(KERNEL_ARCH_CFLAGS)
-CPPFLAGS:=$(CPPFLAGS) $(KERNEL_ARCH_CPPFLAGS)
-LDFLAGS:=$(LDFLAGS) $(KERNEL_ARCH_LDFLAGS)
-LIBS:=$(LIBS) $(KERNEL_ARCH_LIBS)
-
-ifeq ($(ARCH),x86)
-
-KERNEL_OBJS=\
-$(KERNEL_ARCH_OBJS) \
-kernel/kernel.o \
-
-OBJS=\
-$(ARCHDIR)/crti.o \
-$(ARCHDIR)/crtbegin.o \
-$(KERNEL_OBJS) \
-$(ARCHDIR)/crtend.o \
-$(ARCHDIR)/crtn.o \
-
-LINK_LIST=\
-$(LDFLAGS) \
-$(ARCHDIR)/crti.o \
-$(ARCHDIR)/crtbegin.o \
-$(KERNEL_OBJS) \
-$(LIBS) \
-$(ARCHDIR)/crtend.o \
-$(ARCHDIR)/crtn.o \
-
-else
-
-KERNEL_OBJS=\
-$(KERNEL_ARCH_OBJS) \
-kernel/kernel2.o \
-
-OBJS=\
-$(KERNEL_OBJS) \
-
-LINK_LIST=\
-$(LDFLAGS) \
-$(KERNEL_OBJS) \
-$(LIBS) \
-
-endif
 
 .PHONY: all clean install install-headers install-kernel
 .SUFFIXES: .o .c .S .s
@@ -97,11 +51,8 @@ endif
 	$(CC) -MD -c $< -o $@ $(CFLAGS) $(CPPFLAGS)
 
 .s.o:
-ifeq ($(ARCH),x86)
 	nasm $(ASFLAGS) $<
-else
-	$(CC) -MD -x assembler-with-cpp -c $< -o $@ $(CFLAGS) $(CPPFLAGS)
-endif
+#	$(CC) -MD -x assembler-with-cpp -c $< -o $@ $(CFLAGS) $(CPPFLAGS)
 
 clean:
 	rm -f kernel.bin kernel.img

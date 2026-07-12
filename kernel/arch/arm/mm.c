@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern uint8_t __end;
+extern uint32_t __end;
 extern heap_segment_t * heap_segment_list_head;
 
 static uint32_t num_pages;

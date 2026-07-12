@@ -69,7 +69,10 @@ void uart_putchar(unsigned char c);
 uint32_t uart_peek(void);
 uint32_t uart_poke(void);
 
-void uart_puts(const char* str);
+static inline void uart_puts(const char* str) {
+    for (size_t i = 0; str[i] != '\0'; i ++)
+        uart_putchar((unsigned char)str[i]);
+}
 
 void uart_init(void);
 

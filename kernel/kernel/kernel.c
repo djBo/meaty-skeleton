@@ -16,7 +16,7 @@ extern uint32_t lsb(uint32_t);
 extern uint32_t __mboot;
 extern uint32_t __end;
 extern uint32_t __bss;
-extern uint8_t has_serial;
+//extern uint8_t has_serial;
 
 #ifdef TEST_FB
 extern uint32_t fb_width;

@@ -1,9 +1,13 @@
 #ifndef KERNEL_FB_H
 #define KERNEL_FB_H
 
-#include <stdint.h>
-#include <stdbool.h>
+#define FB_FAST_RECT
+
 #include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+#include <kernel/font.h>
 
 enum color {
 	COLOR_BLACK = 0x00000000,
@@ -23,6 +27,7 @@ enum color {
 	COLOR_YELLOW = 0x00FFFF55,
 	COLOR_WHITE = 0x00FFFFFF,
 };
+
 static const int colors[] = {
 	COLOR_BLACK,
 	COLOR_BLUE,
@@ -44,22 +49,49 @@ static const int colors[] = {
 
 static const int num_colors = sizeof(colors) / sizeof(int);
 
-extern uint32_t fb_width;
-extern uint32_t fb_height;
+typedef struct fb_t {
+    unsigned char *fb_addr;
+    uint32_t fb_width;
+    uint32_t fb_height;
+    uint32_t fb_pitch;
+    uint8_t fb_bpp;
+    uint8_t fb_type;
+    uint32_t fb_size;
+    uint8_t fb_con;
+} fb_t;
 
-void fb_clear(void);
-void fb_color(uint32_t foreground, uint32_t background);
-void fb_cursor(void);
-void fb_putch(uint8_t c);
-void fb_vscroll(uint8_t y);
+typedef struct fbcon_t {
+    uint32_t bg_color;
+    uint32_t fg_color;
+    uint32_t chr_x;
+    uint32_t chr_y;
+    uint32_t max_x;
+    uint32_t max_y;
+    uint8_t cursor;
+} fbcon_t;
 
-void fb_plot(unsigned int x, unsigned int y, unsigned int color);
-void fb_rect(unsigned int x, unsigned int y, unsigned int w, unsigned int h, unsigned int color);
-void fb_char(unsigned char c, unsigned int x, unsigned int y, unsigned int fgcolor, unsigned int bgcolor);
+extern fb_t fb;
+extern fbcon_t fbcon;
 
-void fb_con(bool enabled);
+
+//void fb_cursor(void);
+//void fb_putch(uint8_t c);
+
+//void fb_char(unsigned char c, unsigned int x, unsigned int y, unsigned int fgcolor, unsigned int bgcolor);
+
 void fb_flip(void);
 void fb_rainbow(void);
+
+void fb_char(unsigned char c, unsigned int x, unsigned int y, unsigned int fgcolor, unsigned int bgcolor);
+void fb_clear(void);
+void fb_color(uint32_t foreground, uint32_t background);
+void fb_con(uint8_t enabled);
+void fb_cursor(void);
+void fb_plot(unsigned int x, unsigned int y, unsigned int color);
+void fb_putchar(uint8_t c);
+void fb_rect(unsigned int x, unsigned int y, unsigned int w, unsigned int h, unsigned int color);
+void fb_set(uint64_t addr);
+void fb_vscroll(uint8_t y);
 
 void fb_init(void *ctx);
 

@@ -19,7 +19,7 @@ all: hello
 .PHONY: all clean install
 
 hello.o: hello.c
-	$(CC) $< -o $@ -std=gnu11 $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(LIBS)
+	$(CC) -c $< -o $@ -std=gnu11 $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) $(LIBS)
 #	$(CC) $< -o $@ -std=gnu11 $(CFLAGS) $(CPPFLAGS) $(LDFLAGS)
 #	$(HOST)-strip --strip-all $@
 #	$(HOST)-objdump -fd $@ | grep 'start address'

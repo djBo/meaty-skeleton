@@ -16,8 +16,7 @@ volatile unsigned int __attribute__((aligned(16))) mbox[36];
 #define MBOX_FULL       0x80000000
 #define MBOX_EMPTY      0x40000000
 
-int mbox_call(unsigned char ch)
-{
+int mbox_call(unsigned char ch) {
     unsigned int r = (((unsigned int)((unsigned long)&mbox) &~ 0xF) | (ch & 0xF));
     /* wait until we can write to the mailbox */
     do {asm volatile("nop");} while (*MBOX_STATUS & MBOX_FULL);

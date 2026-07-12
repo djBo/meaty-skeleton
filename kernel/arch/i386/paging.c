@@ -15,6 +15,9 @@
 // Straight from https://wiki.osdev.org/Setting_Up_Paging
 // Adding adjustments to do different type of mappings...
 
+// Add idea from https://wiki.osdev.org/Fractal_Page_Mapping once I understand this stuff
+
+
 //static uint32_t phys_start;
 //static uint32_t phys_end;
 //static uint32_t phys_blocks;

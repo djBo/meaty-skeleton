@@ -4,9 +4,6 @@
 
 #include <kernel/fb.h>
 #include <kernel/font.h>
-//#include <kernel/mm.h>
-//#include <kernel/mmio.h>
-//#include <kernel/timer.h>
 
 #include <6502/vdg6502.h>
 
@@ -35,11 +32,8 @@ inline void vdg6502_write(uint16_t addr, uint8_t val) {
 void vdg6502_draw(void) {
     if (drawn) return;
 
-    extern uint32_t fb_width;
-    extern uint32_t fb_height;
-
-    int x_off = (fb_width - (VDG_WIDTH * VDG_PPP)) / 2;
-    int y_off = (fb_height - (VDG_HEIGHT * VDG_PPP)) / 2;
+    int x_off = (fb.fb_width - (VDG_WIDTH * VDG_PPP)) / 2;
+    int y_off = (fb.fb_height - (VDG_HEIGHT * VDG_PPP)) / 2;
 
     int idx = 0;
     int y = 0;

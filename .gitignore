@@ -1,6 +1,11 @@
-*.iso
 isodir
 sysroot
+links
+
+*.tar.gz
+*.bin
+*.img
+*.iso
 
 .settings
 .cproject

@@ -2,7 +2,7 @@
 #define CPU6502_H
 
 //#define CPU6502_DEBUG
-//#define CPU6502_USE_SWITCH
+#define CPU6502_USE_SWITCH
 
 //#define CPU6502_RAM_INTERNAL
 //#define CPU6502_RAM_EXTERNAL

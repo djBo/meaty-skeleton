@@ -1,42 +1,39 @@
-#include <arch/i386/serial.h>
+#include <kernel/uart.h>
 #include <arch/i386/sysio.h>
-
-#include <stdint.h>
-#include <stddef.h>
 
 #define PORT 0x3f8          // COM1
 
-uint8_t has_serial;
+static uint8_t has_serial;
 
-static int serial_can_read() {
+inline uint32_t uart_peek() {
 	return inportb(PORT + 5) & 1;
 }
 
-static int serial_can_write() {
+inline uint32_t uart_poke() {
 	return inportb(PORT + 5) & 0x20;
 }
 
-char serial_getchar() {
+unsigned char uart_getchar() {
 	if (has_serial) {
-		while (serial_can_read() == 0);
+		while (uart_peek() == 0);
 		return inportb(PORT);
 	}
-	return -1;
+	return 0;
 }
 
-void serial_putchar(char c) {
+void uart_putchar(unsigned char c) {
 	if (has_serial) {
-		while (serial_can_write() == 0);
+		while (uart_poke() == 0);
 		outportb(PORT, c);
 	}
 }
 
-void serial_write(const char *data, size_t size) {
-	for (size_t i = 0; i < size; i++)
-		serial_putchar(data[i]);
-}
+//void serial_write(const char *data, size_t size) {
+//	for (size_t i = 0; i < size; i++)
+//		serial_putchar(data[i]);
+//}
 
-void init_serial() {
+void uart_init() {
 	outportb(PORT + 1, 0x00);	// Disable all interrupts
 	outportb(PORT + 3, 0x80);	// Enable DLAB (set baud rate divisor)
 	outportb(PORT + 0, 0x03);	// Set divisor to 3 (lo byte) 38400 baud

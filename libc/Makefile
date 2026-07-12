@@ -45,7 +45,7 @@ LIBK_OBJS=$(FREEOBJS:.o=.libk.o)
 ifeq ($(ARCH),x86)
 BINARIES=libc.a libg.a libk.a $(ARCHDIR)/crt0.o $(ARCHDIR)/crti.o $(ARCHDIR)/crtn.o # Not ready for libc yet.
 else
-BINARIES=libk.a
+BINARIES=libc.a libg.a libk.a
 endif
 
 .PHONY: all clean install install-headers install-libs

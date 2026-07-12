@@ -81,7 +81,7 @@ static void terminal_putentryat(unsigned char c, uint8_t color, size_t x, size_t
 void terminal_putchar(char c) {
 	unsigned char uc = c;
 	if (term_graphics) {
-		fb_putch(uc);
+		fb_putchar(uc);
 	} else {
 		if (c == 0x08 && terminal_column) {
 			terminal_column--;
@@ -120,7 +120,7 @@ void init_term(multiboot_info_t *mb_ptr) {
 			terminal_initialize();
 		} else {
 			term_graphics = 1;
-			init_fb(mb_ptr);
+			fb_init(mb_ptr);
 		}
 	} else {
 		terminal_initialize();

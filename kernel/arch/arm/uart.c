@@ -105,8 +105,3 @@ void uart_putchar(unsigned char c) {
     while ( mmio_read(UART0_FR) & (1 << 5) ) { }
     mmio_write(UART0_DR, c);
 }
-
-void uart_puts(const char* str) {
-    for (size_t i = 0; str[i] != '\0'; i ++)
-        uart_putchar((unsigned char)str[i]);
-}

@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include <arch/arm/mmu.h>
 #include <arch/arm/initrd.h>
+#include <kernel/fb.h>
 
 #define MMUTABLEBASE 0x00004000
 
@@ -78,11 +79,9 @@ unsigned int mmu_small(unsigned int vadd, unsigned int padd, unsigned int flags,
 }
 
 void mmu_init_fb(void) {
-    extern uint32_t fb_size;
-    extern uint32_t fb_addr;
-    if (fb_addr) {
-        uint32_t fb_start = fb_addr & 0xFFF00000;
-        uint32_t fb_end = (fb_addr + fb_size) & 0xFFF00000;
+    if (fb.fb_addr) {
+        uint32_t fb_start = (uint32_t)fb.fb_addr & 0xFFF00000;
+        uint32_t fb_end = ((uint32_t)fb.fb_addr + fb.fb_size) & 0xFFF00000;
         for (unsigned int addr = fb_start; addr <= fb_end; addr += 0x00100000) {
             mmu_section(addr, addr, 0x0000|8|4);
         }
